@@ -131,6 +131,36 @@ export default function WhyUs({ lang }: WhyUsProps) {
         <style>{`
           .why-icon { transition: stroke 0.2s ease; }
           .why-card:hover .why-icon { stroke: #E0B96A; }
+          
+          .qatar-callout {
+            margin-top: 5rem;
+            background: var(--charcoal-2);
+            border: 1px solid rgba(201,168,76,0.2);
+            padding: 2.5rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 2rem;
+          }
+          
+          @media (max-width: 768px) {
+            .qatar-callout {
+              grid-template-columns: 1fr;
+              padding: 2rem 1.5rem;
+              text-align: center !important;
+              justify-items: center;
+            }
+            .qatar-callout > div {
+              text-align: center !important;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            }
+            .qatar-callout .section-label {
+              justify-content: center !important;
+              flex-direction: row !important;
+            }
+          }
         `}</style>
 
         {/* Qatar Vision 2030 callout */}
@@ -138,14 +168,7 @@ export default function WhyUs({ lang }: WhyUsProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.5, duration: 0.7 }}
-          style={{
-            marginTop: "5rem",
-            background: "var(--charcoal-2)",
-            border: "1px solid rgba(201,168,76,0.2)",
-            padding: "2.5rem 3rem",
-            display: "grid", gridTemplateColumns: "1fr auto",
-            alignItems: "center", gap: "2rem",
-          }}
+          className="qatar-callout"
         >
           <div style={{ textAlign: isAr ? "right" : "left" }}>
             <span className="section-label" style={{ flexDirection: isAr ? "row-reverse" : "row" }}>

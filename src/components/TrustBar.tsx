@@ -6,13 +6,6 @@ interface TrustBarProps {
   lang: "en" | "ar";
 }
 
-// ── Stats strip — static, always visible ──────────────────────────────────
-const STATS = [
-  { num: "5+",   label: "Years in Qatar",       labelAr: "سنوات في قطر" },
-  { num: "200+", label: "Projects Completed",   labelAr: "مشاريع منجزة" },
-  { num: "50+",  label: "Active Clients",       labelAr: "عملاء نشطون" },
-  { num: "24/7", label: "Emergency Response",   labelAr: "استجابة طوارئ" },
-];
 
 // ── Marquee track — scrolling trust signals ───────────────────────────────
 const MARQUEE_ITEMS = [
@@ -39,18 +32,6 @@ export default function TrustBar({ lang }: TrustBarProps) {
       transition={{ duration: 0.6 }}
       style={{ background: "var(--charcoal)", position: "relative" }}
     >
-      {/* ── STATS STRIP — static flex row ─────────────────────────────────
-          Completely separate from the marquee — never nested together.
-          border-bottom creates the visual divider between the two zones.
-      ─────────────────────────────────────────────────────────────────── */}
-      <div className="stats-strip">
-        {STATS.map((s) => (
-          <div key={s.num} className="stats-item">
-            <span className="stats-num">{s.num}</span>
-            <span className="stats-label">{isAr ? s.labelAr : s.label}</span>
-          </div>
-        ))}
-      </div>
 
       {/* ── MARQUEE — scrolling trust signals ─────────────────────────────
           Completely separate from the stats strip above.
@@ -74,40 +55,6 @@ export default function TrustBar({ lang }: TrustBarProps) {
 
       {/* ── Scoped styles ──────────────────────────────────────────────── */}
       <style>{`
-        /* Stats strip */
-        .stats-strip {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 1.5rem;
-          flex-wrap: nowrap;
-          padding: 16px 24px;
-          border-bottom: 0.5px solid rgba(201,168,76,0.2);
-        }
-        .stats-item {
-          display: flex;
-          align-items: baseline;
-          gap: 0.45rem;
-          white-space: nowrap;
-          flex-shrink: 0;
-        }
-        .stats-num {
-          font-size: 1.35rem;
-          font-weight: 800;
-          line-height: 1;
-          background: linear-gradient(135deg, #C9A84C 0%, #E0B96A 50%, #C9A84C 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-        .stats-label {
-          font-size: 0.78rem;
-          font-weight: 500;
-          color: rgba(255,255,255,0.65);
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-        }
-
         /* Marquee wrapper — separate block below stats strip */
         .marquee-wrap {
           position: relative;
@@ -133,8 +80,7 @@ export default function TrustBar({ lang }: TrustBarProps) {
           display: flex;
           width: max-content;
           gap: 3rem;
-          animation: marqueeScroll 28s linear infinite;
-          /* Pause on hover for accessibility */
+          animation: marqueeScroll 22s linear infinite;
         }
         .marquee-wrap:hover .marquee-track {
           animation-play-state: paused;
@@ -145,7 +91,7 @@ export default function TrustBar({ lang }: TrustBarProps) {
           display: flex;
           align-items: center;
           gap: 0.55rem;
-          font-size: 0.8rem;
+          font-size: clamp(11px, 2.5vw, 13px);
           font-weight: 500;
           color: rgba(255,255,255,0.65);
           letter-spacing: 0.06em;
@@ -164,18 +110,6 @@ export default function TrustBar({ lang }: TrustBarProps) {
         @keyframes marqueeScroll {
           0%   { transform: translateX(0); }
           100% { transform: translateX(-50%); }
-        }
-
-        /* Mobile */
-        @media (max-width: 640px) {
-          .stats-strip {
-            flex-wrap: wrap;
-            gap: 0.5rem 1rem;
-          }
-          .stats-num  { font-size: 1.1rem; }
-          .stats-label { font-size: 0.68rem; }
-          .marquee-track { animation-duration: 18s; }
-          .marquee-item  { font-size: 0.72rem; }
         }
       `}</style>
     </motion.section>

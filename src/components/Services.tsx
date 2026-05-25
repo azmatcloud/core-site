@@ -131,14 +131,14 @@ export default function Services({ lang }: ServicesProps) {
         </motion.div>
 
         {/* Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "1.5px" }}>
+        <div className="services-grid">
           {services.map(({ Icon, title, titleAr, desc, descAr }, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.07, duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-              className="service-card"
+              className="service-card service-card-custom"
               style={{ textAlign: isAr ? "right" : "left" }}
             >
               {/* Floating stroke icon — no box, no background */}
@@ -150,36 +150,43 @@ export default function Services({ lang }: ServicesProps) {
                 <Icon />
               </div>
 
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#fff", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+              <h3 className="service-card-title" style={{ fontWeight: 700, color: "#fff", marginBottom: "0.75rem", lineHeight: 1.3 }}>
                 {isAr ? titleAr : title}
               </h3>
-              <p style={{ fontSize: "0.875rem", color: "var(--muted)", lineHeight: 1.65, marginBottom: "1.5rem" }}>
+              <p className="service-card-desc" style={{ color: "var(--muted)", lineHeight: 1.65 }}>
                 {isAr ? descAr : desc}
               </p>
-              <button
-                style={{
-                  background: "none", border: "none", cursor: "pointer",
-                  display: "flex", alignItems: "center", gap: "0.4rem",
-                  color: "var(--gold)", fontSize: "0.78rem", fontWeight: 600,
-                  letterSpacing: "0.06em", textTransform: "uppercase",
-                  fontFamily: "inherit",
-                  flexDirection: isAr ? "row-reverse" : "row",
-                  marginLeft: isAr ? "auto" : 0,
-                  transition: "gap 0.3s",
-                  padding: 0,
-                }}
-                onMouseEnter={(e) => { (e.currentTarget.style.gap = "0.75rem"); }}
-                onMouseLeave={(e) => { (e.currentTarget.style.gap = "0.4rem"); }}
-              >
-                {isAr ? "اعرف المزيد" : "Learn More"}
-                <ArrowRight size={13} strokeWidth={2.5} style={{ transform: isAr ? "rotate(180deg)" : "none" }} />
-              </button>
             </motion.div>
           ))}
         </div>
       </div>
 
       <style>{`
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5px;
+        }
+        @media (max-width: 1024px) {
+          .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 600px) {
+          .services-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+        }
+        .service-card-custom {
+          padding: clamp(16px, 4vw, 28px) !important;
+        }
+        .service-card-title {
+          font-size: clamp(14px, 3vw, 17px) !important;
+        }
+        .service-card-desc {
+          font-size: clamp(12px, 2.5vw, 14px) !important;
+        }
         .svc-icon { transition: stroke 0.2s ease; }
         .service-card:hover .svc-icon { stroke: #E0B96A; }
       `}</style>

@@ -157,7 +157,7 @@ export default function WhoWeServe({ lang }: WhoWeServeProps) {
         </motion.div>
 
         {/* Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "1.5rem" }}>
+        <div className="serve-grid">
           {sectors.map((sector, i) => {
             const Icon = sector.icon;
             return (
@@ -166,19 +166,14 @@ export default function WhoWeServe({ lang }: WhoWeServeProps) {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.08, duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
+                className="serve-card"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(201,168,76,0.15)",
-                  padding: "2rem",
-                  display: "flex", flexDirection: "column", gap: "0.875rem",
                   textAlign: isAr ? "right" : "left",
-                  backdropFilter: "blur(8px)",
-                  transition: "box-shadow 0.4s, transform 0.4s, border-color 0.4s",
                 }}
                 whileHover={{ y: -4, boxShadow: "0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.35)" }}
               >
                 {/* Tag + Icon row */}
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexDirection: isAr ? "row-reverse" : "row" }}>
+                <div className="serve-card-row" style={{ flexDirection: isAr ? "row-reverse" : "row" }}>
                   <div style={{
                     width: 48, height: 48,
                     display: "flex", alignItems: "center", justifyContent: "center",
@@ -200,7 +195,7 @@ export default function WhoWeServe({ lang }: WhoWeServeProps) {
                 <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "#fff", lineHeight: 1.3 }}>
                   {isAr ? sector.titleAr : sector.title}
                 </h3>
-                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.65 }}>
+                <p className="serve-card-desc" style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65 }}>
                   {isAr ? sector.descAr : sector.desc}
                 </p>
               </motion.div>
@@ -209,10 +204,50 @@ export default function WhoWeServe({ lang }: WhoWeServeProps) {
         </div>
       </div>
 
-      {/* Hide video on mobile */}
       <style>{`
+        .serve-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+        }
         @media (max-width: 768px) {
+          .serve-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
           #who-we-serve video { display: none; }
+        }
+        @media (max-width: 480px) {
+          .serve-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .serve-card {
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(201,168,76,0.15);
+          padding: 2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.875rem;
+          backdrop-filter: blur(8px);
+          transition: box-shadow 0.4s, transform 0.4s, border-color 0.4s;
+        }
+        .serve-card-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .serve-card-desc {
+          font-size: clamp(11px, 2.5vw, 14px) !important;
+        }
+        @media (max-width: 480px) {
+          .serve-card {
+            align-items: center;
+            text-align: center !important;
+          }
+          .serve-card-row {
+            flex-direction: column !important;
+            gap: 0.75rem;
+          }
         }
       `}</style>
     </section>

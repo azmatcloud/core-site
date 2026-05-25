@@ -124,14 +124,14 @@ export default function AMC({ lang }: AMCProps) {
           </motion.div>
 
           {/* Plans */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1.5px", alignItems: "start" }}>
+          <div className="amc-grid">
             {plans.map((plan, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.12, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
-                className={`plan-card ${plan.featured ? "featured" : ""}`}
+                className={`plan-card amc-card-custom ${plan.featured ? "featured" : ""}`}
                 style={{ textAlign: isAr ? "right" : "left", position: "relative" }}
               >
                 {plan.featured && (
@@ -173,6 +173,7 @@ export default function AMC({ lang }: AMCProps) {
                 </div>
 
                 <button
+                  suppressHydrationWarning
                   onClick={() => openModal(isAr ? plan.tierAr : plan.tier)}
                   className={plan.featured ? "btn-primary" : "btn-ghost"}
                   style={{ width: "100%", justifyContent: "center" }}
@@ -253,6 +254,31 @@ export default function AMC({ lang }: AMCProps) {
           </motion.div>
         )}
       </AnimatePresence>
+      <style>{`
+        .amc-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5px;
+          align-items: start;
+        }
+        @media (max-width: 900px) {
+          .amc-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 580px) {
+          .amc-grid {
+            grid-template-columns: 1fr;
+          }
+          .amc-card-custom {
+            max-width: 420px;
+            margin: 0 auto;
+          }
+        }
+        .amc-card-custom {
+          padding: clamp(20px, 4vw, 36px) !important;
+        }
+      `}</style>
     </>
   );
 }

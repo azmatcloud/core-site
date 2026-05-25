@@ -6,9 +6,7 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Services", labelAr: "خدماتنا", href: "#services" },
   { label: "Who We Serve", labelAr: "عملاؤنا", href: "#who-we-serve" },
-  { label: "Portfolio", labelAr: "أعمالنا", href: "#portfolio" },
   { label: "AMC", labelAr: "عقود الصيانة", href: "#amc" },
-  { label: "About", labelAr: "عنّا", href: "#about" },
   { label: "Contact", labelAr: "تواصل معنا", href: "#contact" },
 ];
 
@@ -66,6 +64,7 @@ export default function Navbar({ lang, onLangToggle }: NavbarProps) {
           <nav style={{ display: "flex", alignItems: "center", gap: "2.5rem" }} className="desktop-nav">
             {navLinks.map((link) => (
               <button
+                suppressHydrationWarning
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
                 className={`nav-link ${activeHash === link.href ? "active" : ""}`}
@@ -80,6 +79,7 @@ export default function Navbar({ lang, onLangToggle }: NavbarProps) {
           <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
             {/* Lang Toggle */}
             <button
+              suppressHydrationWarning
               onClick={onLangToggle}
               style={{
                 background: "none", border: "1px solid rgba(201,168,76,0.35)",
@@ -91,14 +91,16 @@ export default function Navbar({ lang, onLangToggle }: NavbarProps) {
               onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(201,168,76,0.1)")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
               aria-label="Toggle language"
+              className="desktop-only-btn"
             >
               {isAr ? "EN" : "عربي"}
             </button>
 
             {/* CTA */}
             <button
+              suppressHydrationWarning
               onClick={() => handleNavClick("#contact")}
-              className="btn-primary"
+              className="btn-primary desktop-only-btn"
               style={{ padding: "0.6rem 1.25rem", fontSize: "0.75rem" }}
             >
               {isAr ? "اتصل بنا" : "Get a Quote"}
@@ -108,67 +110,105 @@ export default function Navbar({ lang, onLangToggle }: NavbarProps) {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="mobile-menu-btn"
-              style={{ background: "none", border: "none", color: "#fff", cursor: "pointer", display: "none", padding: "0.25rem" }}
+              style={{ background: "none", border: "none", cursor: "pointer", display: "none", padding: "0.25rem" }}
               aria-label="Toggle menu"
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 5H24" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round"/>
+                <path d="M0 12H24" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round"/>
+                <path d="M0 19H24" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
             </button>
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Nav Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
+            onClick={(e) => { if (e.target === e.currentTarget) setMobileOpen(false); }}
             style={{
-              position: "fixed", top: 76, left: 0, right: 0, zIndex: 899,
-              background: "rgba(10,10,10,0.98)",
-              backdropFilter: "blur(16px)",
-              borderBottom: "1px solid rgba(201,168,76,0.15)",
-              padding: "1.5rem 2rem 2rem",
+              position: "fixed", inset: 0, zIndex: 1999,
+              background: "#000000",
+              display: "flex", flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2.5rem",
+              padding: "2rem",
             }}
           >
-            {navLinks.map((link, i) => (
-              <motion.button
-                key={link.href}
-                initial={{ opacity: 0, x: isAr ? 20 : -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => handleNavClick(link.href)}
-                style={{
-                  display: "block", width: "100%", textAlign: isAr ? "right" : "left",
-                  background: "none", border: "none", color: "rgba(255,255,255,0.8)",
-                  padding: "0.875rem 0", fontSize: "1rem", fontWeight: 500,
-                  borderBottom: "1px solid rgba(255,255,255,0.06)",
-                  cursor: "pointer", fontFamily: "inherit",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--gold)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.8)")}
+            {/* Close Button X Icon */}
+            <button
+              onClick={() => setMobileOpen(false)}
+              style={{
+                position: "absolute", top: "2rem", right: isAr ? "auto" : "2rem", left: isAr ? "2rem" : "auto",
+                background: "none", border: "none", cursor: "pointer", padding: "0.5rem"
+              }}
+              aria-label="Close menu"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6L18 18" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+
+            {/* Links */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2rem" }}>
+              {navLinks.map((link, i) => (
+                <motion.button
+                  key={link.href}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  onClick={() => handleNavClick(link.href)}
+                  style={{
+                    background: "none", border: "none", color: "#ffffff",
+                    fontSize: "24px", fontWeight: 700,
+                    cursor: "pointer", fontFamily: "inherit",
+                    transition: "color 0.3s ease, transform 0.3s ease",
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = "var(--gold)"; e.currentTarget.style.transform = "scale(1.05)"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = "#ffffff"; e.currentTarget.style.transform = "scale(1)"; }}
+                >
+                  {isAr ? link.labelAr : link.label}
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Language & CTA in overlay */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navLinks.length * 0.05 }}
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1.25rem", marginTop: "1rem" }}
+            >
+              <button
+                onClick={() => { onLangToggle(); setMobileOpen(false); }}
+                className="btn-ghost"
+                style={{ fontSize: "16px", padding: "0.75rem 2.25rem", borderColor: "rgba(201,168,76,0.4)", color: "var(--gold)" }}
               >
-                {isAr ? link.labelAr : link.label}
-              </motion.button>
-            ))}
-            <div style={{ marginTop: "1.25rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-              <button onClick={onLangToggle} className="btn-ghost" style={{ padding: "0.6rem 1.25rem", fontSize: "0.78rem" }}>
                 {isAr ? "English" : "عربي"}
               </button>
-              <button onClick={() => handleNavClick("#contact")} className="btn-primary" style={{ padding: "0.6rem 1.5rem", fontSize: "0.78rem" }}>
+              <button
+                onClick={() => handleNavClick("#contact")}
+                className="btn-primary"
+                style={{ fontSize: "16px", padding: "0.75rem 2.5rem" }}
+              >
                 {isAr ? "اتصل بنا" : "Get a Quote"}
               </button>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
+          .desktop-only-btn { display: none !important; }
           .mobile-menu-btn { display: flex !important; }
         }
       `}</style>

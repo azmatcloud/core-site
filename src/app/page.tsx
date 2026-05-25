@@ -6,14 +6,13 @@ import TrustBar from "@/components/TrustBar";
 import Services from "@/components/Services";
 import WhoWeServe from "@/components/WhoWeServe";
 import WhyUs from "@/components/WhyUs";
-import Portfolio from "@/components/Portfolio";
 import AMC from "@/components/AMC";
-import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   const [lang, setLang] = useState<"en" | "ar">("en");
+
   const [showContact, setShowContact] = useState(false);
 
   const toggleLang = useCallback(() => {
@@ -92,9 +91,7 @@ export default function Home() {
         <Services lang={lang} />
         <WhoWeServe lang={lang} />
         <WhyUs lang={lang} />
-        <Portfolio lang={lang} />
         <AMC lang={lang} />
-        <Testimonials lang={lang} />
         <Contact lang={lang} />
       </main>
 
@@ -102,7 +99,7 @@ export default function Home() {
 
       {/* WhatsApp Floating Button with pulsing ring */}
       <a
-        href="https://wa.me/97412345678"
+        href="https://wa.me/97451753533"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -156,6 +153,19 @@ export default function Home() {
           100% { transform: scale(1.6); opacity: 0; }
         }
         [dir='rtl'] #whatsapp-float { right: auto; left: 28px; }
+
+        @media (max-width: 768px) {
+          #whatsapp-float {
+            bottom: 20px !important;
+            right: 16px !important;
+            width: 50px !important;
+            height: 50px !important;
+          }
+          [dir='rtl'] #whatsapp-float {
+            right: auto !important;
+            left: 16px !important;
+          }
+        }
       `}</style>
     </>
   );

@@ -56,7 +56,7 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
       id="hero"
       style={{
         position: "relative",
-        minHeight: "100vh",
+        minHeight: "100svh",
         display: "flex",
         alignItems: "center",
         background: "linear-gradient(160deg, #0A0A0A 0%, #111111 40%, #0D0D0D 100%)",
@@ -89,7 +89,7 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
       }} />
 
       {/* Content */}
-      <div style={{
+      <div className="hero-content" style={{
         maxWidth: 1280, margin: "0 auto", padding: "8rem 2rem 9rem",
         position: "relative", zIndex: 3,
         textAlign: isAr ? "right" : "left",
@@ -111,20 +111,31 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+          className="hero-headline"
           style={{
-            fontSize: "clamp(1.8rem, 4.5vw, 4.2rem)",
             fontWeight: 800,
             lineHeight: 1.08,
             letterSpacing: "-0.02em",
             color: "#fff",
-            whiteSpace: "nowrap",
             marginBottom: "1.25rem",
           }}
         >
           {isAr ? (
-            <>دقة.<span className="text-gold-grad"> موثوقية.</span> تميّز.</>
+            <>
+              <span>دقة</span>
+              <span className="hero-sep">.</span>
+              <span className="text-gold-grad">موثوقية</span>
+              <span className="hero-sep">.</span>
+              <span>تميّز</span>
+            </>
           ) : (
-            <>Precision.<span className="text-gold-grad"> Reliability.</span> Excellence.</>
+            <>
+              <span>Precision</span>
+              <span className="hero-sep">.</span>
+              <span className="text-gold-grad">Reliability</span>
+              <span className="hero-sep">.</span>
+              <span>Excellence</span>
+            </>
           )}
         </motion.h1>
 
@@ -133,15 +144,15 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+          className="hero-subheading"
           style={{
-            fontSize: "clamp(1rem, 1.8vw, 1.25rem)",
             color: "var(--gold-light)",
             maxWidth: 580, lineHeight: 1.6,
             marginBottom: "2.5rem", fontWeight: 400,
           }}
         >
           {isAr
-            ? "خدمات إدارة المرافق المتكاملة — ميكانيكا وكهرباء وسباكة، عقود صيانة سنوية، وتشطيبات داخلية في جميع أنحاء قطر."
+            ? "خدمات إدارة المرافق المتكاملة — ميكانيكا وكهرباء وسباكة، عقود صيانة سنوية، وتشتشطيبات داخلية في جميع أنحاء قطر."
             : "Integrated facility management, MEP services, annual maintenance contracts, and interior fit-out solutions across Qatar."}
         </motion.p>
 
@@ -150,41 +161,19 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+          className="hero-ctas"
           style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: isAr ? "flex-end" : "flex-start" }}
         >
-          <button onClick={onContactClick} className="btn-primary" style={{ fontSize: "0.85rem" }}>
+          <button suppressHydrationWarning onClick={onContactClick} className="btn-primary hero-btn" style={{ fontSize: "0.85rem" }}>
             {isAr ? "اطلب عرض أسعار" : "Request a Proposal"}
             <ArrowRight size={16} />
           </button>
-          <a href="tel:+97412345678" className="btn-ghost" style={{ fontSize: "0.85rem" }}>
+          <a href="tel:0097451753533" className="btn-ghost hero-btn" style={{ fontSize: "0.85rem" }}>
             <Phone size={15} />
             {isAr ? "تواصل معنا" : "Call Us Now"}
           </a>
         </motion.div>
 
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          style={{
-            marginTop: "4rem",
-            display: "flex", flexWrap: "wrap", gap: "2.5rem",
-            justifyContent: isAr ? "flex-end" : "flex-start",
-          }}
-        >
-          {[
-            { num: "5+",   label: isAr ? "سنوات خبرة" : "Years Experience" },
-            { num: "200+", label: isAr ? "مشروع منجز" : "Projects Delivered" },
-            { num: "50+",  label: isAr ? "عميل راضٍ"  : "Active Clients" },
-            { num: "24/7", label: isAr ? "دعم فني"    : "Support Available" },
-          ].map((stat) => (
-            <div key={stat.num} style={{ textAlign: isAr ? "right" : "left" }}>
-              <div className="stat-number" style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}>{stat.num}</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: "0.25rem" }}>{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
       </div>
 
       {/* Scroll indicator */}
@@ -205,6 +194,55 @@ export default function Hero({ lang, onContactClick }: HeroProps) {
           style={{ width: 1, height: 40, background: "linear-gradient(to bottom, var(--gold), transparent)" }}
         />
       </motion.div>
+
+      <style>{`
+        .hero-headline {
+          font-size: clamp(28px, 7vw, 72px);
+          white-space: nowrap;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+        .hero-subheading {
+          font-size: clamp(13px, 3vw, 20px);
+        }
+        @media (max-width: 768px) {
+          .hero-ctas {
+            justify-content: center !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-content {
+            text-align: center !important;
+            padding: 6rem 1.5rem 6rem !important;
+          }
+          .hero-content .section-label {
+            justify-content: center !important;
+          }
+          .hero-headline {
+            flex-direction: column !important;
+            align-items: center !important;
+            font-size: clamp(26px, 8vw, 38px) !important;
+            white-space: normal !important;
+            text-align: center !important;
+            gap: 0.25rem !important;
+          }
+          .hero-sep {
+            display: none !important;
+          }
+          .hero-subheading {
+            text-align: center !important;
+          }
+          .hero-ctas {
+            justify-content: center !important;
+            gap: 0.75rem !important;
+          }
+          .hero-btn {
+            width: clamp(140px, 40vw, 200px) !important;
+            justify-content: center !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }
